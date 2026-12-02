@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0.0",
+  "institution": {
+    "code": "ISTPA-PUNO",
+    "name": "Instituto Superior Tecnológico Privado del Altiplano",
+    "location": "Puno, Perú",
+    "legal_basis": [
+      "Ley N.° 30512 (Artículos 25, 29 y 37)",
+      "RVM N.° 276-2021-MINEDU (Estándar funcional referencial)",
+      "Ley N.° 29733 (Anonimización previa obligatoria)",
+      "D.S. N.° 115-2025-PCM (Reglamento de la Ley N.° 31814 — Supervisión humana)"
+    ]
+  },
+  "inference_policy": {
+    "neural_output_classes": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "abstention_gate_code": "C7",
+    "min_informative_words_prefilter": 3,
+    "calibrated_confidence_threshold_tau": 0.9,
+    "calibration_method": "post_onnx_int8_temperature_scaling",
+    "active_learning_retraining_queue": true,
+    "lime_explainer": {
+      "enabled_only_below_tau": true,
+      "num_samples": 300,
+      "top_features": 6
+    },
+    "balanced_class_weights_k6": {
+      "C1": 0.401,
+      "C2": 0.743,
+      "C3": 3.674,
+      "C4": 0.597,
+      "C5": 16.532,
+      "C6": 6.55
+    }
+  },
+  "level_1_organic_units": {
+    "C1": {
+      "minedu_standard_unit": "Secretaría Académica",
+      "istpa_local_office": "Oficina de Secretaría Académica y Registros",
+      "requires_level_2_specialty": false,
+      "representative_procedures": [
+        "Certificados de estudios y modulares",
+        "Constancias de matrícula, estudios, notas, egreso y vacante",
+        "Títulos profesionales, diplomas de egresado y duplicados",
+        "Certificados de idiomas y computación",
+        "Rectificación de nombres o datos registrales"
+      ]
+    },
+    "C2": {
+      "minedu_standard_unit": "Unidad Académica",
+      "istpa_local_office": "Jefatura de Unidad Académica",
+      "requires_level_2_specialty": true,
+      "representative_procedures": [
+        "Matrícula extemporánea, reserva de matrícula y reincorporación (retomo)",
+        "Convalidación de unidades didácticas, curso de cargo y traslado externo",
+        "Cambio de turno o de programa de estudios",
+        "Carta de presentación y registro de prácticas EFSRT",
+        "Entrega de sílabos y programación de examen de suficiencia"
+      ]
+    },
+    "C3": {
+      "minedu_standard_unit": "Área de Administración",
+      "istpa_local_office": "Oficina de Tesorería, Caja y Administración",
+      "requires_level_2_specialty": false,
+      "representative_procedures": [
+        "Validación o devolución de tasas y depósitos erróneos",
+        "Fraccionamiento o reprogramación de pensiones y estados de deuda",
+        "Emisión o canje de boletas y facturas electrónicas"
+      ]
+    },
+    "C4": {
+      "minedu_standard_unit": "Unidad de Bienestar y Empleabilidad",
+      "istpa_local_office": "Área de Bienestar Estudiantil, Tópico y Empleabilidad",
+      "requires_level_2_specialty": false,
+      "representative_procedures": [
+        "Justificación de inasistencias, tardanzas y permisos por salud, trabajo o motivos familiares",
+        "Becas socioeconómicas, descuentos por orfandad, salud o servicio militar",
+        "Atención psicopedagógica, tópico y seguimiento de empleabilidad"
+      ]
+    },
+    "C5": {
+      "minedu_standard_unit": "Unidad de Investigación",
+      "istpa_local_office": "Coordinación de Investigación e Innovación Tecnológica",
+      "requires_level_2_specialty": false,
+      "representative_procedures": [
+        "Designación o cambio de asesor de proyecto productivo o de investigación aplicada",
+        "Aprobación de perfil o informe de Trabajo de Aplicación Profesional (TAP)",
+        "Revisión de originalidad y sustentación de proyectos de innovación"
+      ]
+    },
+    "C6": {
+      "minedu_standard_unit": "Dirección General / Área de Calidad",
+      "istpa_local_office": "Dirección General y Aseguramiento de la Calidad",
+      "requires_level_2_specialty": false,
+      "representative_procedures": [
+        "Quejas administrativas, reclamos, reconsideraciones y apelaciones",
+        "Convenios interinstitucionales de prácticas y solicitudes externas",
+        "Concursos de plazas docentes, asuntos laborales y acceso a la información"
+      ]
+    },
+    "C7": {
+      "minedu_standard_unit": "Abstención Selectiva (Supervisión Humana)",
+      "istpa_local_office": "Bandeja de Revisión Asistida — Mesa de Partes",
+      "requires_level_2_specialty": false,
+      "representative_procedures": [
+        "Pre-filtro: solicitudes con ≤ 3 palabras informativas sin intención determinable",
+        "Post-filtro: inferencias neuronales con probabilidad calibrada máx(p̂) < 0.90 (muestra tokens LIME y almacena derivación humana para reentrenamiento activo)"
+      ]
+    }
+  },
+  "level_2_specialty_routing": {
+    "Enfermeria": "Coordinación Académica de Enfermería Técnica",
+    "Contabilidad": "Coordinación Académica de Contabilidad",
+    "Farmacia": "Coordinación Académica de Técnica en Farmacia",
+    "Computación": "Coordinación Académica de Computación e Informática",
+    "Prótesis dental": "Coordinación Académica de Prótesis Dental",
+    "Secretariado": "Coordinación Académica de Secretariado Ejecutivo",
+    "Ninguna (externo, administrativos)": "Jefatura de Unidad Académica (Atención Directa)"
+  }
+}
